@@ -1,0 +1,9 @@
+{
+  "name": "Meu Dia Planner",
+  "short_name": "Meu Dia",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fff8fb",
+  "theme_color": "#fff8fb",
+  "description": "Seu planner pessoal, simples e delicado."
+}

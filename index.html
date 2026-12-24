@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fff8fb">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Meu Dia">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Meu Dia ♡ Planner</title>
+<style>
+:root{--pink:#b77d9b;--pink2:#f3e2eb;--ink:#493642;--muted:#927f8c;--bg:#fff8fb;--line:#ead9e2;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+button,input,select{font:inherit}button{cursor:pointer}
+.app{max-width:620px;margin:auto;padding:22px 16px 40px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.eyebrow{font-size:11px;letter-spacing:1.3px;color:var(--muted);font-weight:700}.brand{font-size:30px;margin:3px 0 0}.sub{color:var(--muted);font-size:13px;margin-top:3px}.flower{background:var(--pink2);width:48px;height:48px;border-radius:17px;display:grid;place-items:center;font-size:25px}
+.panel{background:white;border-radius:20px;padding:16px;margin-bottom:14px;box-shadow:0 3px 15px #79536a0a}
+.week-head,.panel-head,.task-top{display:flex;align-items:center;justify-content:space-between;gap:10px}.week-head{font-weight:700;margin-bottom:13px}.month{font-size:11px;color:var(--muted);font-weight:600}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.day{border:0;background:#fff6fa;border-radius:13px;padding:9px 2px;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:5px}.day strong{font-size:16px;color:var(--ink)}.day.active{background:var(--pink);color:#fff}.day.active strong{color:#fff}.dot{width:5px;height:5px;border-radius:50%;background:#d6a6bc}.day.active .dot{background:white}
+.tabs{display:flex;background:#f4e8ee;border-radius:13px;padding:4px;margin:14px 0}.tab{flex:1;border:0;border-radius:10px;padding:10px;background:transparent;color:#76566a;font-weight:600}.tab.active{background:white;box-shadow:0 1px 5px #79536a12}
+h2{font-size:19px;margin:0}.muted{color:var(--muted);font-size:12px}.percent{font-size:24px;color:var(--pink);font-weight:750}.progress{height:8px;background:#f4e8ee;border-radius:20px;overflow:hidden;margin:12px 0 7px}.progress span{height:100%;display:block;background:var(--pink);border-radius:20px;transition:width .2s}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:19px 2px 10px;font-weight:700}.pill{font-size:11px;color:#8b657a;background:#f5e8ef;border-radius:30px;padding:5px 9px}
+.timeline{display:flex;gap:10px;margin-bottom:10px}.time{width:49px;flex-shrink:0;text-align:center;color:var(--muted);font-size:12px;font-weight:650;padding-top:17px}.task{background:white;border-radius:16px;padding:13px;flex:1;min-width:0;box-shadow:0 2px 10px #79536a08}.task.done{background:#faf5f8;opacity:.75}.taskline{display:flex;align-items:center;gap:10px}.taskline input{accent-color:var(--pink);width:19px;height:19px;flex-shrink:0}.taskname{font-weight:650;overflow-wrap:anywhere}.task.done .taskname{text-decoration:line-through;color:var(--muted)}.meta{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:7px 0 0 29px}.tag{font-size:10px;background:#f7edf2;color:#8b657a;border-radius:20px;padding:4px 7px}.iconbtn{border:0;background:transparent;color:#b99aa9;padding:5px;font-size:17px}
+.primary{width:100%;border:0;background:var(--pink);color:white;border-radius:14px;padding:14px;font-weight:700;margin-top:8px}.secondary{border:0;background:#f5e8ef;color:#76566a;border-radius:12px;padding:10px 13px;font-weight:650}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{display:flex;flex-direction:column;gap:6px;margin:10px 0}.field label{font-size:12px;color:#76566a;font-weight:650}.field input,.field select{width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);min-width:0}.checks{display:flex;gap:16px;flex-wrap:wrap;color:#76566a;font-size:13px;margin:10px 0}.checks label{display:flex;gap:6px;align-items:center}.checks input{accent-color:var(--pink)}
+.empty{text-align:center;color:var(--muted);padding:28px 10px}.empty b{display:block;color:var(--ink);margin:8px}
+.weekrow{margin:13px 0;cursor:pointer}.weekrowtop{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px}.weekbar{height:7px;background:#f4e8ee;border-radius:10px;overflow:hidden}.weekbar span{display:block;height:100%;background:var(--pink)}
+footer{text-align:center;color:#b29eaa;font-size:11px;margin:24px 0 5px}
+.modal{position:fixed;inset:0;background:#38253366;display:none;align-items:flex-end;justify-content:center;padding:12px;z-index:5}.modal.open{display:flex}.sheet{background:#fff8fb;border-radius:24px 24px 18px 18px;padding:20px;width:min(100%,600px);max-height:90vh;overflow:auto}.sheethead{display:flex;justify-content:space-between;align-items:center}
+.smallnote{font-size:11px;color:var(--muted);line-height:1.5}
+@media(min-width:600px){.app{padding-top:35px}.modal{align-items:center}.sheet{border-radius:24px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div><div class="eyebrow">MEU PLANNER PESSOAL</div><div class="brand">Meu Dia ♡</div><div class="sub">Um passo de cada vez.</div></div><div class="flower">✿</div></header>
+<section class="panel"><div class="week-head"><span>Minha semana</span><span class="month" id="monthLabel"></span></div><div class="days" id="days"></div></section>
+<div class="tabs"><button class="tab active" data-tab="day">☀️ Meu dia</button><button class="tab" data-tab="week">▦ Semana</button></div>
+<div id="dayView">
+<section class="panel"><div class="panel-head"><div><h2 id="dayTitle">Meu dia</h2><div class="muted" id="taskCount"></div></div><div class="percent" id="percent">0%</div></div><div class="progress"><span id="progressFill" style="width:0%"></span></div><div class="muted" id="progressText">0 tarefas concluídas</div></section>
+<div class="section-title"><span>Sua linha do tempo</span><span class="pill">CHECKLIST</span></div>
+<div id="timeline"></div>
+<button class="primary" id="addBtn">＋ Adicionar atividade</button>
+</div>
+<div id="weekView" hidden><section class="panel"><h2>Resumo da semana</h2><div class="muted" style="margin-top:5px">Toque em um dia para ver sua rotina.</div><div id="weekSummary"></div></section></div>
+<section class="panel" style="margin-top:16px"><div class="panel-head"><b>Seus hábitos ♡</b><span class="pill">RECORRENTES</span></div><div class="muted" style="margin-top:6px">As atividades marcadas como recorrentes aparecem nos dias escolhidos.</div><div id="habitList"></div></section>
+<footer>MEU DIA ♡ • Seu cantinho de organização</footer>
+</div>
+<div class="modal" id="modal"><div class="sheet"><div class="sheethead"><h2 id="formTitle">Nova atividade</h2><button class="iconbtn" id="closeModal">✕</button></div>
+<form id="taskForm">
+<div class="field"><label for="taskName">O que você precisa fazer?</label><input id="taskName" maxlength="90" placeholder="Ex.: Gravar um vídeo..." required></div>
+<div class="formgrid"><div class="field"><label for="taskTime">Horário</label><input id="taskTime" type="time" value="10:00" required></div><div class="field"><label for="taskCategory">Categoria</label><select id="taskCategory"><option>Trabalho</option><option>Pessoal</option><option>Treino</option><option>Rotina</option><option>Outro</option></select></div></div>
+<div class="field"><label for="taskDay">Dia</label><select id="taskDay"></select></div>
+<div class="checks"><label><input id="taskRecurring" type="checkbox"> Repetir toda semana</label><label><input id="taskReminder" type="checkbox"> Lembrete</label></div>
+<div class="smallnote">O lembrete pode gerar uma notificação enquanto o app estiver aberto. Notificações agendadas com o app fechado exigem configuração adicional de push.</div>
+<button class="primary" type="submit">Salvar atividade ♡</button>
+</form></div></div>
+<script src="app.js"></script>
+</body></html>
